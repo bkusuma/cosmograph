@@ -1,7 +1,15 @@
 // =============================================================================
 // COSMOGRAPH — Complete Visual System
 // A deep-space themed design system built entirely in Sass.
+// Responsive-first: fluid spacing, mobile nav, touch support, reduced motion.
 // =============================================================================
+
+// -----------------------------------------------------------------------------
+// 0. BREAKPOINTS
+// -----------------------------------------------------------------------------
+$bp-sm: 480px;
+$bp-md: 768px;
+$bp-lg: 1024px;
 
 // -----------------------------------------------------------------------------
 // 1. CUSTOM PROPERTIES — Dark theme (default)
@@ -20,6 +28,14 @@
   --text-bright: rgba(232, 244, 253, 0.95);
   --border-dim: rgba(232, 244, 253, 0.08);
   --border-mid: rgba(232, 244, 253, 0.15);
+
+  // Fluid spacing scale
+  --space-xs: clamp(0.25rem, 0.5vw, 0.5rem);
+  --space-sm: clamp(0.5rem, 1vw, 0.75rem);
+  --space-md: clamp(0.75rem, 2vw, 1.5rem);
+  --space-lg: clamp(1.25rem, 3vw, 2.5rem);
+  --space-xl: clamp(2rem, 5vw, 4rem);
+  --site-pad: clamp(1rem, 4vw, 1.5rem);
 }
 
 // Light theme
@@ -77,6 +93,7 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -102,6 +119,17 @@ a {
 img {
   max-width: 100%;
   height: auto;
+  display: block;
+}
+
+// Minimum 44px tap targets on touch devices
+@media (pointer: coarse) {
+  button,
+  .site-nav__link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
 }
 
 // -----------------------------------------------------------------------------
@@ -180,10 +208,11 @@ $stars-medium: ();
   background-clip: text;
   color: transparent;
   animation: aurora-shift 8s ease infinite;
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(1.6rem, 5vw, 3.5rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.15;
+  word-break: break-word;
 }
 
 // -----------------------------------------------------------------------------
@@ -208,7 +237,7 @@ $stars-medium: ();
 }
 
 // -----------------------------------------------------------------------------
-// 6. SITE HEADER / NAV
+// 6. SITE HEADER / NAV (mobile-first)
 // -----------------------------------------------------------------------------
 .site-header {
   position: sticky;
@@ -216,6 +245,7 @@ $stars-medium: ();
   z-index: 100;
   background: rgba(4, 4, 15, 0.85);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-dim);
   transition: background 0.4s ease;
 
@@ -228,9 +258,10 @@ $stars-medium: ();
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   max-width: 72rem;
   margin: 0 auto;
-  padding: 0.75rem 1.5rem;
+  padding: var(--space-sm) var(--site-pad);
 }
 
 .site-nav__logo {
@@ -250,34 +281,97 @@ $stars-medium: ();
   flex-shrink: 0;
 }
 
-.site-nav__links {
+// -- Mobile controls: theme toggle + hamburger --
+.site-nav__mobile-actions {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 0.5rem;
+}
+
+.nav-burger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 1px solid var(--border-mid);
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 0;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--pulsar);
+  }
+
+  &__line {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: var(--star-core);
+    border-radius: 1px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  // Animate to X when open
+  &[aria-expanded="true"] {
+    .nav-burger__line:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+    .nav-burger__line:nth-child(2) {
+      opacity: 0;
+    }
+    .nav-burger__line:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+  }
+}
+
+// Nav links container — collapsed on mobile
+.site-nav__links {
+  display: none;
+  flex-basis: 100%;
+  flex-direction: column;
+  gap: 0;
+  padding: var(--space-sm) 0;
+  border-top: 1px solid var(--border-dim);
+  margin-top: var(--space-sm);
+
+  &.open {
+    display: flex;
+  }
 }
 
 .site-nav__link {
   color: var(--text-dim);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   transition: color 0.2s ease;
+  display: block;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border-dim);
 
   &:hover {
     color: var(--star-core);
   }
 }
 
+// Theme toggle base
 .theme-toggle {
   background: none;
   border: 1px solid var(--border-mid);
   border-radius: 50%;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  flex-shrink: 0;
   transition: border-color 0.2s ease;
 
   &:hover {
@@ -297,6 +391,43 @@ $stars-medium: ();
   display: block;
 }
 
+// Desktop theme toggle hidden on mobile, mobile one hidden on desktop
+.theme-toggle--desktop {
+  display: none;
+}
+
+.theme-toggle--mobile {
+  display: flex;
+}
+
+// -- Desktop nav: inline links, no burger --
+@media (min-width: $bp-md) {
+  .site-nav__mobile-actions {
+    display: none;
+  }
+
+  .theme-toggle--desktop {
+    display: flex;
+  }
+
+  .site-nav__links {
+    display: flex;
+    flex-basis: auto;
+    flex-direction: row;
+    gap: 1.25rem;
+    padding: 0;
+    border-top: none;
+    margin-top: 0;
+  }
+
+  .site-nav__link {
+    display: inline;
+    padding: 0;
+    font-size: 0.85rem;
+    border-bottom: none;
+  }
+}
+
 // -----------------------------------------------------------------------------
 // 7. SITE MAIN & FOOTER
 // -----------------------------------------------------------------------------
@@ -305,14 +436,14 @@ $stars-medium: ();
   z-index: 1;
   max-width: 72rem;
   margin: 0 auto;
-  padding: 2rem 1.5rem;
+  padding: var(--space-lg) var(--site-pad);
 }
 
 .site-footer {
   position: relative;
   z-index: 1;
   text-align: center;
-  padding: 3rem 1.5rem;
+  padding: var(--space-xl) var(--site-pad);
   border-top: 1px solid var(--border-dim);
 }
 
@@ -327,27 +458,28 @@ $stars-medium: ();
 .constellation-page {
   &__header {
     text-align: center;
-    margin-bottom: 2rem;
+    margin-bottom: var(--space-lg);
   }
 
   &__subtitle {
     color: var(--text-dim);
     margin-top: 0.5rem;
-    font-size: 1.05rem;
+    font-size: clamp(0.85rem, 2.5vw, 1.05rem);
   }
 
   &__graph {
     position: relative;
     width: 100%;
     max-width: 50rem;
-    margin: 0 auto 2rem;
-    aspect-ratio: 1;
+    margin: 0 auto var(--space-lg);
+    aspect-ratio: 1 / 1;
   }
 
   &__info {
     text-align: center;
     min-height: 2rem;
-    margin-bottom: 3rem;
+    margin-bottom: var(--space-lg);
+    padding: 0 var(--space-sm);
   }
 
   &__hint {
@@ -357,7 +489,20 @@ $stars-medium: ();
   }
 
   &__collections {
-    margin-top: 4rem;
+    margin-top: var(--space-xl);
+  }
+}
+
+// Landscape phone: don't let graph eat the entire viewport
+@media (max-height: 500px) and (orientation: landscape) {
+  .constellation-page__graph {
+    max-height: 60vh;
+    aspect-ratio: auto;
+  }
+
+  .site-main {
+    padding-top: var(--space-sm);
+    padding-bottom: var(--space-sm);
   }
 }
 
@@ -366,6 +511,10 @@ $stars-medium: ();
   width: 100%;
   height: 100%;
   cursor: crosshair;
+
+  @media (pointer: coarse) {
+    cursor: default;
+  }
 }
 
 .edge {
@@ -398,11 +547,11 @@ $stars-medium: ();
   &__glow {
     fill: var(--pulsar);
     opacity: 0.15;
-    transition: opacity 0.3s ease, r 0.3s ease;
+    transition: opacity 0.3s ease;
   }
 
   &__core {
-    transition: r 0.3s ease;
+    transition: fill 0.3s ease;
   }
 
   // Group colors
@@ -423,6 +572,11 @@ $stars-medium: ();
     pointer-events: none;
     opacity: 0.7;
     transition: opacity 0.3s ease, fill 0.3s ease;
+
+    // Larger labels on small screens for readability
+    @media (max-width: $bp-sm) {
+      font-size: 2.8px;
+    }
   }
 
   &:hover .node__glow,
@@ -435,17 +589,27 @@ $stars-medium: ();
     opacity: 1;
     fill: var(--star-core);
   }
+
+  // Touch-selected state (JS toggles this)
+  &.touch-selected .node__glow {
+    opacity: 0.6;
+  }
+  &.touch-selected .node__label {
+    opacity: 1;
+    fill: var(--star-core);
+    font-size: 2.6px;
+  }
 }
 
 // Collection groups
 .collection-group {
-  margin-bottom: 3rem;
+  margin-bottom: var(--space-lg);
 
   &__title {
     font-size: 1.2rem;
     color: var(--text-mid);
-    margin-bottom: 1rem;
-    padding-bottom: 0.5rem;
+    margin-bottom: var(--space-sm);
+    padding-bottom: var(--space-xs);
     border-bottom: 1px solid var(--border-dim);
   }
 
@@ -454,19 +618,26 @@ $stars-medium: ();
   }
 
   &__item {
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
   }
 
   &__link {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    padding: 0.5rem 0.75rem;
+    gap: var(--space-sm);
+    padding: var(--space-sm);
     border-radius: 6px;
     transition: background 0.2s ease;
 
     &:hover {
       background: var(--void-surface);
+    }
+
+    // Stack vertically on small screens
+    @media (max-width: $bp-sm) {
+      flex-direction: column;
+      gap: 0.15rem;
     }
   }
 
@@ -477,6 +648,7 @@ $stars-medium: ();
   &__tags {
     color: var(--text-dim);
     font-size: 0.8rem;
+    flex-shrink: 0;
   }
 }
 
@@ -488,7 +660,7 @@ $stars-medium: ();
   margin: 0 auto;
 
   &__header {
-    margin-bottom: 2.5rem;
+    margin-bottom: var(--space-lg);
   }
 
   &__date {
@@ -517,12 +689,12 @@ $stars-medium: ();
   &__body {
     h2, h3, h4 {
       color: var(--star-core);
-      margin-top: 2rem;
+      margin-top: var(--space-lg);
       margin-bottom: 0.75rem;
     }
 
-    h2 { font-size: 1.5rem; }
-    h3 { font-size: 1.25rem; }
+    h2 { font-size: clamp(1.25rem, 3vw, 1.5rem); }
+    h3 { font-size: clamp(1.1rem, 2.5vw, 1.25rem); }
 
     p {
       color: var(--text-mid);
@@ -550,36 +722,49 @@ $stars-medium: ();
       border-radius: 4px;
       font-size: 0.9em;
       color: var(--aurora-green);
+      word-break: break-word;
     }
 
     pre {
       background: var(--void-surface);
-      padding: 1rem;
+      padding: var(--space-md);
       border-radius: 8px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       margin-bottom: 1.25rem;
       border: 1px solid var(--border-dim);
+      font-size: 0.85rem;
 
       code {
         background: none;
         padding: 0;
+        word-break: normal;
       }
     }
 
     img {
       border-radius: 8px;
-      margin: 1.5rem 0;
+      margin: var(--space-md) 0;
+    }
+
+    // Scrollable tables
+    table {
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      border-collapse: collapse;
+      margin-bottom: 1.25rem;
     }
   }
 
   &__footer {
-    margin-top: 4rem;
-    padding-top: 2rem;
+    margin-top: var(--space-xl);
+    padding-top: var(--space-lg);
     border-top: 1px solid var(--border-dim);
   }
 
   &__related {
-    margin-bottom: 2rem;
+    margin-bottom: var(--space-lg);
 
     h2 {
       font-size: 1rem;
@@ -640,11 +825,11 @@ $stars-medium: ();
   margin: 0 auto;
 
   &__header {
-    margin-bottom: 2rem;
+    margin-bottom: var(--space-lg);
   }
 
   &__title {
-    font-size: 1.75rem;
+    font-size: clamp(1.4rem, 4vw, 1.75rem);
     color: var(--star-core);
   }
 
@@ -663,8 +848,8 @@ $stars-medium: ();
   }
 
   &__footer {
-    margin-top: 3rem;
-    padding-top: 1.5rem;
+    margin-top: var(--space-xl);
+    padding-top: var(--space-md);
     border-top: 1px solid var(--border-dim);
   }
 
@@ -685,6 +870,13 @@ $stars-medium: ();
 // -----------------------------------------------------------------------------
 // 11. TIMELINE
 // -----------------------------------------------------------------------------
+.timeline-page {
+  &__header {
+    text-align: center;
+    margin-bottom: var(--space-lg);
+  }
+}
+
 .timeline {
   position: relative;
   max-width: 50rem;
@@ -704,7 +896,7 @@ $stars-medium: ();
 
   &__year {
     position: relative;
-    margin-bottom: 2rem;
+    margin-bottom: var(--space-lg);
   }
 
   &__year-label {
@@ -713,10 +905,10 @@ $stars-medium: ();
     display: inline-block;
     background: var(--void);
     color: var(--pulsar);
-    font-size: 1.5rem;
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
     font-weight: 700;
     padding: 0.25rem 1rem;
-    margin: 0 auto 1.5rem;
+    margin: 0 auto var(--space-md);
     text-align: center;
     width: 100%;
     transition: background 0.4s ease;
@@ -725,16 +917,23 @@ $stars-medium: ();
   &__entry {
     position: relative;
     width: 45%;
-    padding: 1.25rem;
+    padding: var(--space-md);
     background: var(--void-surface);
     border: 1px solid var(--border-dim);
     border-radius: 8px;
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--space-md);
     transition: border-color 0.3s ease, transform 0.3s ease;
 
     &:hover {
       border-color: var(--pulsar);
       transform: translateY(-2px);
+    }
+
+    // Disable hover-lift on touch to avoid stuck states
+    @media (pointer: coarse) {
+      &:hover {
+        transform: none;
+      }
     }
 
     // Node dot on the timeline
@@ -772,7 +971,7 @@ $stars-medium: ();
   }
 
   &__entry-title {
-    font-size: 1.1rem;
+    font-size: clamp(0.95rem, 2.5vw, 1.1rem);
     color: var(--star-core);
     margin-bottom: 0.4rem;
   }
@@ -784,7 +983,7 @@ $stars-medium: ();
   }
 
   &__entry-desc {
-    font-size: 0.9rem;
+    font-size: clamp(0.8rem, 2vw, 0.9rem);
     color: var(--text-mid);
     line-height: 1.6;
   }
@@ -802,8 +1001,8 @@ $stars-medium: ();
   }
 }
 
-// Mobile: stack timeline entries
-@media (max-width: 640px) {
+// Tablet and below: single-column timeline
+@media (max-width: $bp-md) {
   .timeline {
     &::before {
       left: 1rem;
@@ -828,6 +1027,31 @@ $stars-medium: ();
   }
 }
 
+// Very small screens: tighter timeline
+@media (max-width: $bp-sm) {
+  .timeline {
+    &::before {
+      left: 0.75rem;
+    }
+
+    &__year-label {
+      padding-left: 2rem;
+    }
+
+    &__entry {
+      width: calc(100% - 2.25rem);
+      margin-left: 2.25rem !important;
+      padding: var(--space-sm);
+
+      &::before {
+        left: -1.15rem !important;
+        width: 8px;
+        height: 8px;
+      }
+    }
+  }
+}
+
 // -----------------------------------------------------------------------------
 // 12. SKILLS RADAR CHART
 // -----------------------------------------------------------------------------
@@ -835,13 +1059,14 @@ $stars-medium: ();
   text-align: center;
 
   &__header {
-    margin-bottom: 3rem;
+    margin-bottom: var(--space-lg);
   }
 }
 
 .radar-container {
   max-width: 28rem;
   margin: 0 auto;
+  padding: 0 var(--space-sm);
 }
 
 .radar {
@@ -894,18 +1119,20 @@ $stars-medium: ();
 // Skills list
 .skills-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  // min() ensures the floor never exceeds container width
+  grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
   gap: 1rem;
   max-width: 50rem;
-  margin: 3rem auto 0;
+  margin: var(--space-lg) auto 0;
   text-align: left;
+  padding: 0 var(--space-sm);
 }
 
 .skill-card {
   background: var(--void-surface);
   border: 1px solid var(--border-dim);
   border-radius: 8px;
-  padding: 1rem;
+  padding: var(--space-md);
   transition: border-color 0.3s ease;
 
   &:hover {
@@ -939,6 +1166,16 @@ $stars-medium: ();
   }
 }
 
+// Hide radar % values on tiny screens — the cards show the same info
+@media (max-width: $bp-sm) {
+  .radar__value {
+    display: none;
+  }
+  .radar__label {
+    font-size: 5px;
+  }
+}
+
 // -----------------------------------------------------------------------------
 // 13. SEARCH
 // -----------------------------------------------------------------------------
@@ -948,13 +1185,13 @@ $stars-medium: ();
 
   &__header {
     text-align: center;
-    margin-bottom: 2rem;
+    margin-bottom: var(--space-lg);
   }
 }
 
 .search-input-wrapper {
   position: relative;
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-lg);
 }
 
 .search-input {
@@ -964,7 +1201,8 @@ $stars-medium: ();
   border: 1px solid var(--border-mid);
   border-radius: 8px;
   color: var(--text-bright);
-  font-size: 1rem;
+  // 16px minimum prevents iOS Safari auto-zoom on focus
+  font-size: max(1rem, 16px);
   outline: none;
   transition: border-color 0.2s ease;
 
@@ -992,7 +1230,7 @@ $stars-medium: ();
 }
 
 .search-result {
-  padding: 1rem;
+  padding: var(--space-md);
   margin-bottom: 0.75rem;
   background: var(--void-surface);
   border: 1px solid var(--border-dim);
@@ -1002,7 +1240,7 @@ $stars-medium: ();
   animation: search-fade-in 0.25s ease forwards;
 
   &__title {
-    font-size: 1.1rem;
+    font-size: clamp(0.95rem, 2.5vw, 1.1rem);
     margin-bottom: 0.3rem;
 
     a {
@@ -1044,7 +1282,7 @@ $stars-medium: ();
 .search-empty {
   text-align: center;
   color: var(--text-dim);
-  padding: 3rem 0;
+  padding: var(--space-xl) 0;
   font-style: italic;
 }
 
@@ -1062,9 +1300,9 @@ $stars-medium: ();
 
     h2 {
       color: var(--star-core);
-      margin-top: 2rem;
+      margin-top: var(--space-lg);
       margin-bottom: 0.75rem;
-      font-size: 1.4rem;
+      font-size: clamp(1.15rem, 3vw, 1.4rem);
     }
   }
 }
@@ -1095,24 +1333,44 @@ $stars-medium: ();
 }
 
 // -----------------------------------------------------------------------------
-// 16. RESPONSIVE
+// 16. REDUCED MOTION
+// Respect user OS preference across every animation
 // -----------------------------------------------------------------------------
-@media (max-width: 768px) {
-  .site-nav {
-    flex-wrap: wrap;
-    gap: 0.5rem;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 
-  .site-nav__links {
-    gap: 0.75rem;
-    flex-wrap: wrap;
-  }
-
-  .site-nav__link {
-    font-size: 0.75rem;
+  .starfield::before,
+  .starfield::after {
+    animation: none;
   }
 
   .heading--hero {
-    font-size: clamp(1.5rem, 6vw, 2.5rem);
+    animation: none;
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    color: var(--star-core);
+  }
+
+  [data-reveal],
+  [data-stagger] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .radar__area {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+
+  .theme-sweep {
+    transition: none;
   }
 }

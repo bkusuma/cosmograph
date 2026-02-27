@@ -3,36 +3,47 @@
  *
  * - Observes [data-reveal] elements and applies staggered entrance animations
  * - Drives the reading-progress bar via scroll position
- * - ~55 lines, zero dependencies.
+ * - Handles hamburger nav toggle on mobile
+ * - Respects prefers-reduced-motion
+ * - Theme toggle fallback for non-constellation pages
+ *
+ * Zero dependencies.
  */
 (function () {
   'use strict';
 
+  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // --- Intersection Observer for reveal animations ---
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
-
-        // Stagger children
-        var siblings = entry.target.querySelectorAll('[data-stagger]');
-        siblings.forEach(function (el, i) {
-          el.style.transitionDelay = (i * 80) + 'ms';
-          el.classList.add('revealed');
-        });
-
-        // Unobserve once revealed (one-shot animation)
-        observer.unobserve(entry.target);
-      }
+  if (prefersReducedMotion) {
+    // Immediately reveal everything if user prefers reduced motion
+    document.querySelectorAll('[data-reveal], [data-stagger]').forEach(function (el) {
+      el.classList.add('revealed');
     });
-  }, {
-    threshold: 0.15,
-    rootMargin: '0px 0px -60px 0px'
-  });
+  } else {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
 
-  document.querySelectorAll('[data-reveal]').forEach(function (el) {
-    observer.observe(el);
-  });
+          var siblings = entry.target.querySelectorAll('[data-stagger]');
+          siblings.forEach(function (el, i) {
+            el.style.transitionDelay = (i * 80) + 'ms';
+            el.classList.add('revealed');
+          });
+
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -60px 0px'
+    });
+
+    document.querySelectorAll('[data-reveal]').forEach(function (el) {
+      observer.observe(el);
+    });
+  }
 
   // --- Reading progress bar ---
   var progressBar = document.getElementById('reading-progress-bar');
@@ -53,25 +64,45 @@
     });
   }
 
-  // --- Theme restoration (for pages without constellation.js) ---
+  // --- Hamburger nav toggle ---
+  var burger = document.getElementById('nav-burger');
+  var navLinks = document.getElementById('nav-links');
+
+  if (burger && navLinks) {
+    burger.addEventListener('click', function () {
+      var isOpen = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', String(!isOpen));
+      navLinks.classList.toggle('open');
+    });
+
+    // Close nav when a link is clicked (mobile UX)
+    navLinks.querySelectorAll('.site-nav__link').forEach(function (link) {
+      link.addEventListener('click', function () {
+        burger.setAttribute('aria-expanded', 'false');
+        navLinks.classList.remove('open');
+      });
+    });
+  }
+
+  // --- Theme restoration ---
   var savedTheme = localStorage.getItem('cosmograph-theme');
   if (savedTheme) {
     document.documentElement.setAttribute('data-theme', savedTheme);
   }
 
-  // Theme toggle (duplicated here for non-constellation pages)
-  var themeToggle = document.getElementById('theme-toggle');
-  var themeSweep = document.getElementById('theme-sweep');
-  var themes = ['dark', 'light', 'terminal'];
+  // --- Theme toggle for non-constellation pages ---
+  // constellation.js sets window._constellationThemeInit; skip if already handled
+  if (!window._constellationThemeInit) {
+    var themeSweep = document.getElementById('theme-sweep');
+    var themes = ['dark', 'light', 'terminal'];
 
-  if (themeToggle && !window._constellationThemeInit) {
-    themeToggle.addEventListener('click', function () {
+    function cycleTheme(triggerEl) {
       var current = document.documentElement.getAttribute('data-theme') || 'dark';
       var idx = themes.indexOf(current);
       var next = themes[(idx + 1) % themes.length];
 
-      if (themeSweep) {
-        var rect = themeToggle.getBoundingClientRect();
+      if (themeSweep && !prefersReducedMotion) {
+        var rect = triggerEl.getBoundingClientRect();
         themeSweep.style.left = rect.left + rect.width / 2 + 'px';
         themeSweep.style.top = rect.top + rect.height / 2 + 'px';
         themeSweep.style.width = '100px';
@@ -89,6 +120,16 @@
         document.documentElement.setAttribute('data-theme', next);
         localStorage.setItem('cosmograph-theme', next);
       }
-    });
+    }
+
+    var desktopToggle = document.getElementById('theme-toggle');
+    var mobileToggle = document.getElementById('theme-toggle-mobile');
+
+    if (desktopToggle) {
+      desktopToggle.addEventListener('click', function () { cycleTheme(desktopToggle); });
+    }
+    if (mobileToggle) {
+      mobileToggle.addEventListener('click', function () { cycleTheme(mobileToggle); });
+    }
   }
 })();

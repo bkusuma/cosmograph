@@ -1,7 +1,7 @@
 title: Cosmograph
 description: An interactive digital garden — a living notebook where every page feels like navigating a star map.
-url: ""
-baseurl: ""
+url: "https://bkusuma.github.io"
+baseurl: "/cosmograph"
 
 # Build
 markdown: kramdown

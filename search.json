@@ -5,7 +5,7 @@ layout: null
   {% for post in site.essays %}
   {
     "title": {{ post.title | jsonify }},
-    "url": {{ post.url | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
     "tags": {{ post.tags | default: "" | jsonify }},
     "excerpt": {{ post.content | strip_html | truncatewords: 40 | jsonify }}
   }{% unless forloop.last %},{% endunless %}
@@ -14,7 +14,7 @@ layout: null
   {% for project in site.projects %}
   {
     "title": {{ project.title | jsonify }},
-    "url": {{ project.url | jsonify }},
+    "url": {{ project.url | relative_url | jsonify }},
     "tags": {{ project.tags | default: "" | jsonify }},
     "excerpt": {{ project.content | strip_html | truncatewords: 40 | jsonify }}
   }{% unless forloop.last %},{% endunless %}
@@ -23,7 +23,7 @@ layout: null
   {% for note in site.notes %}
   {
     "title": {{ note.title | jsonify }},
-    "url": {{ note.url | jsonify }},
+    "url": {{ note.url | relative_url | jsonify }},
     "tags": {{ note.tags | default: "" | jsonify }},
     "excerpt": {{ note.content | strip_html | truncatewords: 40 | jsonify }}
   }{% unless forloop.last %},{% endunless %}

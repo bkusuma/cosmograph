@@ -1,0 +1,103 @@
+- id: cosmology
+  label: "Cosmology"
+  group: science
+  x: 45
+  y: 30
+  weight: 5
+  links: [physics, math, philosophy]
+
+- id: physics
+  label: "Physics"
+  group: science
+  x: 62
+  y: 22
+  weight: 4
+  links: [cosmology, math, engineering]
+
+- id: math
+  label: "Mathematics"
+  group: science
+  x: 75
+  y: 40
+  weight: 4
+  links: [physics, cosmology, cs]
+
+- id: philosophy
+  label: "Philosophy"
+  group: humanities
+  x: 28
+  y: 25
+  weight: 3
+  links: [cosmology, writing, ethics]
+
+- id: writing
+  label: "Writing"
+  group: humanities
+  x: 15
+  y: 42
+  weight: 4
+  links: [philosophy, design, storytelling]
+
+- id: design
+  label: "Design"
+  group: creative
+  x: 22
+  y: 60
+  weight: 4
+  links: [writing, engineering, art]
+
+- id: engineering
+  label: "Engineering"
+  group: tech
+  x: 55
+  y: 55
+  weight: 5
+  links: [physics, cs, design]
+
+- id: cs
+  label: "Computer Science"
+  group: tech
+  x: 72
+  y: 58
+  weight: 5
+  links: [math, engineering, ai]
+
+- id: ai
+  label: "Artificial Intelligence"
+  group: tech
+  x: 82
+  y: 72
+  weight: 4
+  links: [cs, math, ethics]
+
+- id: ethics
+  label: "Ethics"
+  group: humanities
+  x: 38
+  y: 75
+  weight: 3
+  links: [philosophy, ai, storytelling]
+
+- id: art
+  label: "Art"
+  group: creative
+  x: 12
+  y: 78
+  weight: 3
+  links: [design, storytelling, music]
+
+- id: storytelling
+  label: "Storytelling"
+  group: creative
+  x: 25
+  y: 85
+  weight: 3
+  links: [writing, art, ethics]
+
+- id: music
+  label: "Music"
+  group: creative
+  x: 8
+  y: 62
+  weight: 3
+  links: [art, math]

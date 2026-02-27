@@ -1,0 +1,79 @@
+- from: cosmology
+  to: physics
+  strength: strong
+
+- from: cosmology
+  to: math
+  strength: medium
+
+- from: cosmology
+  to: philosophy
+  strength: medium
+
+- from: physics
+  to: math
+  strength: strong
+
+- from: physics
+  to: engineering
+  strength: medium
+
+- from: math
+  to: cs
+  strength: strong
+
+- from: philosophy
+  to: writing
+  strength: medium
+
+- from: philosophy
+  to: ethics
+  strength: strong
+
+- from: writing
+  to: design
+  strength: medium
+
+- from: writing
+  to: storytelling
+  strength: strong
+
+- from: design
+  to: engineering
+  strength: medium
+
+- from: design
+  to: art
+  strength: strong
+
+- from: engineering
+  to: cs
+  strength: strong
+
+- from: cs
+  to: ai
+  strength: strong
+
+- from: ai
+  to: math
+  strength: medium
+
+- from: ai
+  to: ethics
+  strength: medium
+
+- from: ethics
+  to: storytelling
+  strength: medium
+
+- from: art
+  to: storytelling
+  strength: medium
+
+- from: art
+  to: music
+  strength: medium
+
+- from: music
+  to: math
+  strength: weak

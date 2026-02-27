@@ -1,0 +1,69 @@
+---
+layout: default
+---
+<section class="constellation-page">
+  <div class="constellation-page__header" data-reveal>
+    <h1 class="heading--hero">{{ page.title | default: "Cosmograph" }}</h1>
+    <p class="constellation-page__subtitle">{{ page.subtitle | default: "Navigate the knowledge constellation. Click a node to explore." }}</p>
+  </div>
+
+  <div class="constellation-page__graph" data-reveal>
+    {% include node-graph.html %}
+  </div>
+
+  <div class="constellation-page__info" id="node-info" aria-live="polite">
+    <p class="constellation-page__hint">Hover over a node to see its connections</p>
+  </div>
+
+  <!-- Collection listings -->
+  <section class="constellation-page__collections" data-reveal>
+    {% if site.essays.size > 0 %}
+    <div class="collection-group">
+      <h2 class="collection-group__title">Essays</h2>
+      <ul class="collection-group__list">
+        {% for essay in site.essays %}
+        <li class="collection-group__item" data-stagger>
+          <a href="{{ essay.url | relative_url }}" class="collection-group__link">
+            <span class="collection-group__name">{{ essay.title }}</span>
+            {% if essay.tags %}<span class="collection-group__tags">{{ essay.tags | join: ", " }}</span>{% endif %}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if site.projects.size > 0 %}
+    <div class="collection-group">
+      <h2 class="collection-group__title">Projects</h2>
+      <ul class="collection-group__list">
+        {% for project in site.projects %}
+        <li class="collection-group__item" data-stagger>
+          <a href="{{ project.url | relative_url }}" class="collection-group__link">
+            <span class="collection-group__name">{{ project.title }}</span>
+            {% if project.tags %}<span class="collection-group__tags">{{ project.tags | join: ", " }}</span>{% endif %}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if site.notes.size > 0 %}
+    <div class="collection-group">
+      <h2 class="collection-group__title">Notes</h2>
+      <ul class="collection-group__list">
+        {% for note in site.notes %}
+        <li class="collection-group__item" data-stagger>
+          <a href="{{ note.url | relative_url }}" class="collection-group__link">
+            <span class="collection-group__name">{{ note.title }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </section>
+</section>
+
+<script src="{{ '/assets/js/constellation.js' | relative_url }}" defer></script>

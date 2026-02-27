@@ -1,0 +1,51 @@
+# x/y are precomputed for SVG radial chart placement
+# level: 0-100 skill proficiency
+# angle positions computed for even distribution
+
+- name: "HTML / CSS"
+  level: 92
+  category: frontend
+  x: 0
+  y: -82.8
+
+- name: "JavaScript"
+  level: 88
+  category: frontend
+  x: 68.4
+  y: -46.8
+
+- name: "SVG / Canvas"
+  level: 75
+  category: frontend
+  x: 67.5
+  y: 0
+
+- name: "Design Systems"
+  level: 80
+  category: design
+  x: 62.4
+  y: 45.3
+
+- name: "Typography"
+  level: 70
+  category: design
+  x: 0
+  y: 63
+
+- name: "Data Viz"
+  level: 78
+  category: data
+  x: -64.1
+  y: 41.5
+
+- name: "Writing"
+  level: 85
+  category: humanities
+  x: -76.5
+  y: 0
+
+- name: "Research"
+  level: 82
+  category: humanities
+  x: -63.6
+  y: -47.3

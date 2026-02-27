@@ -1,0 +1,53 @@
+- date: 2024-12-15
+  title: "Cosmograph Launched"
+  description: "The digital garden goes live — a personal knowledge constellation mapped across interconnected nodes."
+  category: milestone
+  icon: rocket
+
+- date: 2024-10-02
+  title: "First Essay Published"
+  description: "\"On the Shape of Thought\" — an exploration of how ideas form networks rather than hierarchies."
+  category: writing
+  icon: pen
+
+- date: 2024-08-20
+  title: "Designed the Visual System"
+  description: "Built the deep-space color palette and generative starfield using Sass loops and golden-angle distribution."
+  category: design
+  icon: palette
+
+- date: 2024-06-10
+  title: "Learned Graph Theory"
+  description: "Dove into the mathematics behind knowledge graphs — adjacency matrices, shortest paths, centrality measures."
+  category: learning
+  icon: book
+
+- date: 2024-03-18
+  title: "Started the Knowledge Map"
+  description: "Began cataloging ideas and their connections as YAML data, long before any code was written."
+  category: milestone
+  icon: map
+
+- date: 2023-11-05
+  title: "Discovered Digital Gardens"
+  description: "Read about the concept of non-linear personal wikis and knowledge cultivation."
+  category: learning
+  icon: seedling
+
+- date: 2023-07-22
+  title: "Built First SVG Visualization"
+  description: "Experimented with generating SVG charts from data using templating — the seed of the constellation idea."
+  category: project
+  icon: chart
+
+- date: 2023-04-01
+  title: "Began Journaling Connections"
+  description: "Started keeping a notebook of how different fields of knowledge connect and influence each other."
+  category: writing
+  icon: pen
+
+- date: 2022-12-10
+  title: "Deep Dive into Cosmology"
+  description: "Read \"The Elegant Universe\" and became fascinated with the structure of spacetime."
+  category: learning
+  icon: star

@@ -1,0 +1,53 @@
+<!-- Reusable SVG filters & gradients for the constellation -->
+
+<!-- Glow filter for node halos -->
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+  <feGaussianBlur in="SourceGraphic" stdDeviation="0.4" result="blur"/>
+  <feMerge>
+    <feMergeNode in="blur"/>
+    <feMergeNode in="blur"/>
+    <feMergeNode in="SourceGraphic"/>
+  </feMerge>
+</filter>
+
+<!-- Stronger glow for hover states -->
+<filter id="glow-strong" x="-50%" y="-50%" width="200%" height="200%">
+  <feGaussianBlur in="SourceGraphic" stdDeviation="0.8" result="blur"/>
+  <feMerge>
+    <feMergeNode in="blur"/>
+    <feMergeNode in="blur"/>
+    <feMergeNode in="blur"/>
+    <feMergeNode in="SourceGraphic"/>
+  </feMerge>
+</filter>
+
+<!-- Gradient for science group -->
+<radialGradient id="grad-science" cx="50%" cy="50%" r="50%">
+  <stop offset="0%" stop-color="#7b68ee"/>
+  <stop offset="100%" stop-color="#4a3fb5"/>
+</radialGradient>
+
+<!-- Gradient for tech group -->
+<radialGradient id="grad-tech" cx="50%" cy="50%" r="50%">
+  <stop offset="0%" stop-color="#00ffaa"/>
+  <stop offset="100%" stop-color="#00b377"/>
+</radialGradient>
+
+<!-- Gradient for humanities group -->
+<radialGradient id="grad-humanities" cx="50%" cy="50%" r="50%">
+  <stop offset="0%" stop-color="#ff6eb4"/>
+  <stop offset="100%" stop-color="#cc4488"/>
+</radialGradient>
+
+<!-- Gradient for creative group -->
+<radialGradient id="grad-creative" cx="50%" cy="50%" r="50%">
+  <stop offset="0%" stop-color="#ffaa00"/>
+  <stop offset="100%" stop-color="#cc8800"/>
+</radialGradient>
+
+<!-- Edge gradient -->
+<linearGradient id="edge-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+  <stop offset="0%" stop-color="rgba(232, 244, 253, 0.15)"/>
+  <stop offset="50%" stop-color="rgba(232, 244, 253, 0.3)"/>
+  <stop offset="100%" stop-color="rgba(232, 244, 253, 0.15)"/>
+</linearGradient>

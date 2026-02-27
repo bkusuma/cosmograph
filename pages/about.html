@@ -1,0 +1,68 @@
+---
+layout: default
+title: About
+permalink: /about/
+---
+<section class="about-page">
+  <header data-reveal>
+    <h1 class="heading--hero">About Cosmograph</h1>
+  </header>
+
+  <div class="about-page__body" data-reveal>
+    <p>
+      Cosmograph is an interactive digital garden — a living notebook where every page
+      feels like navigating a star map. It's a place to cultivate ideas, trace connections
+      between disciplines, and watch knowledge constellations emerge over time.
+    </p>
+
+    <h2>How It's Built</h2>
+    <p>
+      This site runs on GitHub Pages' native Jekyll build. There are zero external
+      JavaScript dependencies. The entire visual system is powered by Sass custom
+      properties, generative starfields built with golden-angle distribution loops,
+      and CSS animations. All interactivity comes from vanilla JS reading data
+      attributes that Liquid bakes into SVG at build time.
+    </p>
+
+    <h2>The Seven Big Ideas</h2>
+    <p>
+      <strong>1. Liquid-Generated SVG Constellation</strong> — The homepage renders
+      an interactive knowledge graph entirely from YAML data, with Liquid templating
+      the SVG and JS adding physics-based animation.
+    </p>
+    <p>
+      <strong>2. Pure Sass Visual System</strong> — 200 pseudo-random stars generated
+      at compile time, aurora gradient headings, and three switchable color themes,
+      all without a single line of JS for styling.
+    </p>
+    <p>
+      <strong>3. Intersection Observer Scroll Storytelling</strong> — Every essay uses
+      staggered reveal animations triggered by a tiny observer script. No GSAP, no
+      scroll libraries.
+    </p>
+    <p>
+      <strong>4. Client-Side Fuzzy Search</strong> — A Liquid template generates a JSON
+      index at build time. A ~100-line vanilla JS module scores and highlights results
+      in real time.
+    </p>
+    <p>
+      <strong>5. SVG Radar Chart</strong> — Skills data in YAML drives a pure SVG
+      radial chart with CSS stroke-dashoffset animations.
+    </p>
+    <p>
+      <strong>6. Theme Switcher</strong> — Three themes (cosmic dark, parchment light,
+      terminal green) toggled with an ink-spread radial animation. Pure CSS transitions.
+    </p>
+    <p>
+      <strong>7. Liquid Timeline</strong> — Chronological entries sorted and grouped
+      by year using Liquid filters, rendered as an alternating vertical timeline.
+    </p>
+
+    <h2>Philosophy</h2>
+    <p>
+      Knowledge doesn't live in silos. Every idea connects to others in ways that
+      surprise us. Cosmograph is an attempt to make those connections visible — to
+      build a map of thought that grows organically, one node at a time.
+    </p>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+layout: default
+title: Timeline
+permalink: /timeline/
+---
+<section class="timeline-page">
+  <header class="timeline-page__header" data-reveal>
+    <h1 class="heading--hero">Timeline</h1>
+    <p style="color: var(--text-dim); margin-top: 0.5rem;">A chronological journey through ideas, projects, and milestones.</p>
+  </header>
+
+  {% assign sorted = site.data.timeline | sort: "date" | reverse %}
+  {% assign grouped = sorted | group_by_exp: "item", "item.date | date: '%Y'" %}
+
+  <div class="timeline">
+    {% for year_group in grouped %}
+      <section class="timeline__year" data-reveal>
+        <h2 class="timeline__year-label">{{ year_group.name }}</h2>
+        {% for entry in year_group.items %}
+          <article class="timeline__entry timeline__entry--{{ forloop.index | modulo: 2 }}"
+                   data-stagger>
+            <h3 class="timeline__entry-title">{{ entry.title }}</h3>
+            <time class="timeline__entry-date" datetime="{{ entry.date }}">
+              {{ entry.date | date: "%B %d, %Y" }}
+            </time>
+            <p class="timeline__entry-desc">{{ entry.description }}</p>
+            <span class="timeline__entry-category">{{ entry.category }}</span>
+          </article>
+        {% endfor %}
+      </section>
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<article class="note">
+  <header class="note__header" data-reveal>
+    <h1 class="note__title">{{ page.title }}</h1>
+    {% if page.date %}
+    <time class="note__date" datetime="{{ page.date | date_to_xmlschema }}">
+      {{ page.date | date: "%B %d, %Y" }}
+    </time>
+    {% endif %}
+  </header>
+
+  <div class="note__body" data-reveal>
+    {{ content }}
+  </div>
+
+  <footer class="note__footer" data-reveal>
+    <a href="{{ '/' | relative_url }}" class="note__back">Back to constellation</a>
+  </footer>
+</article>

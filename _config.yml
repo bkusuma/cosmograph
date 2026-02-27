@@ -1,0 +1,52 @@
+title: Cosmograph
+description: An interactive digital garden — a living notebook where every page feels like navigating a star map.
+url: ""
+baseurl: ""
+
+# Build
+markdown: kramdown
+highlighter: rouge
+permalink: pretty
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE
+
+# Sass
+sass:
+  sass_dir: _sass
+  style: compressed
+
+# Collections
+collections:
+  essays:
+    output: true
+    permalink: /essays/:slug/
+  projects:
+    output: true
+    permalink: /projects/:slug/
+  notes:
+    output: true
+    permalink: /notes/:slug/
+
+defaults:
+  - scope:
+      path: ""
+      type: "essays"
+    values:
+      layout: "essay"
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: "essay"
+  - scope:
+      path: ""
+      type: "notes"
+    values:
+      layout: "note"
+
+# Plugins (GitHub Pages whitelist only)
+plugins:
+  - jekyll-seo-tag

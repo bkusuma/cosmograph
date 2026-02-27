@@ -1,0 +1,28 @@
+---
+layout: default
+title: Search
+permalink: /search/
+---
+<section class="search-page">
+  <header class="search-page__header" data-reveal>
+    <h1 class="heading--hero">Search</h1>
+    <p style="color: var(--text-dim); margin-top: 0.5rem;">Fuzzy search across essays, projects, and notes.</p>
+  </header>
+
+  <div class="search-input-wrapper" data-reveal>
+    <span class="search-input-icon" aria-hidden="true">&#x1F50D;</span>
+    <input type="search"
+           id="search-input"
+           class="search-input"
+           placeholder="Search the constellation..."
+           autocomplete="off"
+           data-index="{{ '/search.json' | relative_url }}"
+           aria-label="Search">
+  </div>
+
+  <div id="search-results">
+    <p class="search-empty">Start typing to search the constellation...</p>
+  </div>
+</section>
+
+<script src="{{ '/assets/js/search.js' | relative_url }}" defer></script>

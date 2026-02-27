@@ -1,0 +1,78 @@
+---
+layout: default
+title: Skills
+permalink: /skills/
+---
+<section class="skills-page">
+  <header class="skills-page__header" data-reveal>
+    <h1 class="heading--hero">Skills</h1>
+    <p style="color: var(--text-dim); margin-top: 0.5rem;">A radial map of proficiencies, rendered in pure SVG.</p>
+  </header>
+
+  {% assign skills = site.data.skills %}
+  {% assign count = skills | size %}
+
+  <div class="radar-container" data-reveal>
+    <svg class="radar" viewBox="-120 -120 240 240" aria-label="Skills radar chart">
+      <!-- Concentric rings -->
+      <circle class="radar__ring" cx="0" cy="0" r="90"/>
+      <circle class="radar__ring" cx="0" cy="0" r="67.5"/>
+      <circle class="radar__ring" cx="0" cy="0" r="45"/>
+      <circle class="radar__ring" cx="0" cy="0" r="22.5"/>
+
+      <!-- Axis lines from center to each skill position -->
+      {% for skill in skills %}
+        <line class="radar__axis"
+              x1="0" y1="0"
+              x2="{{ skill.x }}" y2="{{ skill.y }}"/>
+      {% endfor %}
+
+      <!-- Filled polygon area connecting skill levels -->
+      <polygon class="radar__area"
+               points="{% for skill in skills %}{{ skill.x }},{{ skill.y }}{% unless forloop.last %} {% endunless %}{% endfor %}"/>
+
+      <!-- Data points -->
+      {% for skill in skills %}
+        <circle class="radar__point"
+                cx="{{ skill.x }}" cy="{{ skill.y }}" r="3"/>
+      {% endfor %}
+
+      <!-- Labels (positioned slightly beyond the outer ring) -->
+      {% for skill in skills %}
+        {% assign label_scale = 1.22 %}
+        {% comment %}
+          Approximate label position: scale the precomputed x/y by label_scale
+          We use Liquid math to push labels outward
+        {% endcomment %}
+        {% assign lx = skill.x | times: 1.0 %}
+        {% assign ly = skill.y | times: 1.0 %}
+        {% comment %} Offset labels outward from center {% endcomment %}
+        {% if lx > 0 %}
+          {% assign lx = lx | plus: 12 %}
+        {% elsif lx < 0 %}
+          {% assign lx = lx | minus: 12 %}
+        {% endif %}
+        {% if ly > 0 %}
+          {% assign ly = ly | plus: 10 %}
+        {% elsif ly < 0 %}
+          {% assign ly = ly | minus: 10 %}
+        {% endif %}
+        <text class="radar__label" x="{{ lx }}" y="{{ ly }}">{{ skill.name }}</text>
+        <text class="radar__value" x="{{ skill.x }}" y="{{ skill.y | plus: 8 }}">{{ skill.level }}%</text>
+      {% endfor %}
+    </svg>
+  </div>
+
+  <!-- Skills list as cards -->
+  <div class="skills-list" data-reveal>
+    {% for skill in skills %}
+      <div class="skill-card" data-stagger>
+        <div class="skill-card__name">{{ skill.name }}</div>
+        <div class="skill-card__bar">
+          <div class="skill-card__fill" style="width: {{ skill.level }}%"></div>
+        </div>
+        <div class="skill-card__level">{{ skill.level }}% — {{ skill.category }}</div>
+      </div>
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,1118 @@
+// =============================================================================
+// COSMOGRAPH — Complete Visual System
+// A deep-space themed design system built entirely in Sass.
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// 1. CUSTOM PROPERTIES — Dark theme (default)
+// -----------------------------------------------------------------------------
+:root {
+  --void: #04040f;
+  --void-surface: #0a0a1a;
+  --nebula-blue: #1a1a4e;
+  --star-core: #e8f4fd;
+  --pulsar: #7b68ee;
+  --aurora-green: #00ffaa;
+  --aurora-pink: #ff6eb4;
+  --aurora-gold: #ffaa00;
+  --text-dim: rgba(232, 244, 253, 0.55);
+  --text-mid: rgba(232, 244, 253, 0.75);
+  --text-bright: rgba(232, 244, 253, 0.95);
+  --border-dim: rgba(232, 244, 253, 0.08);
+  --border-mid: rgba(232, 244, 253, 0.15);
+}
+
+// Light theme
+[data-theme="light"] {
+  --void: #f5f0e8;
+  --void-surface: #ece5d8;
+  --nebula-blue: #e8e0d0;
+  --star-core: #1a1a2e;
+  --pulsar: #5a4fcf;
+  --aurora-green: #008855;
+  --aurora-pink: #cc3377;
+  --aurora-gold: #cc8800;
+  --text-dim: rgba(26, 26, 46, 0.45);
+  --text-mid: rgba(26, 26, 46, 0.65);
+  --text-bright: rgba(26, 26, 46, 0.9);
+  --border-dim: rgba(26, 26, 46, 0.08);
+  --border-mid: rgba(26, 26, 46, 0.15);
+
+  .starfield::before,
+  .starfield::after {
+    display: none;
+  }
+}
+
+// Terminal theme
+[data-theme="terminal"] {
+  --void: #0a0a0a;
+  --void-surface: #111111;
+  --nebula-blue: #0a1a0a;
+  --star-core: #00ff00;
+  --pulsar: #00cc00;
+  --aurora-green: #00ff66;
+  --aurora-pink: #00ffaa;
+  --aurora-gold: #00ff00;
+  --text-dim: rgba(0, 255, 0, 0.4);
+  --text-mid: rgba(0, 255, 0, 0.65);
+  --text-bright: rgba(0, 255, 0, 0.9);
+  --border-dim: rgba(0, 255, 0, 0.08);
+  --border-mid: rgba(0, 255, 0, 0.15);
+}
+
+// -----------------------------------------------------------------------------
+// 2. RESET & BASE
+// -----------------------------------------------------------------------------
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--void);
+  color: var(--text-bright);
+  line-height: 1.7;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+a {
+  color: var(--pulsar);
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--aurora-green);
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+// -----------------------------------------------------------------------------
+// 3. GENERATIVE STARFIELD
+// Pseudo-random stars via Sass loop with golden-angle distribution
+// -----------------------------------------------------------------------------
+$star-count: 200;
+$stars-small: ();
+$stars-medium: ();
+
+@for $i from 1 through $star-count {
+  $x: ($i * 137 % 100) * 1vw;
+  $y: (($i * 97 % 100) * 1vh);
+  $opacity-small: 0.4 + ($i * 13 % 6) * 0.1;
+  $opacity-med: 0.7 + ($i * 17 % 3) * 0.1;
+
+  @if $i % 7 == 0 {
+    $stars-medium: append($stars-medium,
+      #{$x} #{$y} 1.5px 0 rgba(255, 255, 255, $opacity-med), comma);
+  } @else {
+    $stars-small: append($stars-small,
+      #{$x} #{$y} 1px 0 rgba(255, 255, 255, $opacity-small), comma);
+  }
+}
+
+.starfield {
+  position: relative;
+
+  &::before,
+  &::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &::before {
+    box-shadow: $stars-small;
+    animation: starfield-drift 120s linear infinite;
+  }
+
+  &::after {
+    box-shadow: $stars-medium;
+    animation: starfield-drift 80s linear infinite reverse;
+  }
+}
+
+@keyframes starfield-drift {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-50vh); }
+}
+
+// -----------------------------------------------------------------------------
+// 4. AURORA HEADING ANIMATION
+// -----------------------------------------------------------------------------
+@keyframes aurora-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.heading--hero {
+  background: linear-gradient(
+    135deg,
+    var(--star-core),
+    var(--pulsar),
+    var(--aurora-green),
+    var(--aurora-pink)
+  );
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: aurora-shift 8s ease infinite;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+// -----------------------------------------------------------------------------
+// 5. THEME SWEEP TRANSITION
+// -----------------------------------------------------------------------------
+.theme-sweep {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 50%;
+  background: var(--void);
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.6s ease;
+
+  &.active {
+    transform: scale(3);
+    opacity: 1;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 6. SITE HEADER / NAV
+// -----------------------------------------------------------------------------
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(4, 4, 15, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-dim);
+  transition: background 0.4s ease;
+
+  [data-theme="light"] & {
+    background: rgba(245, 240, 232, 0.9);
+  }
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+}
+
+.site-nav__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--star-core);
+  font-weight: 600;
+  font-size: 1.1rem;
+
+  &:hover {
+    color: var(--pulsar);
+  }
+}
+
+.site-nav__icon {
+  flex-shrink: 0;
+}
+
+.site-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.site-nav__link {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--star-core);
+  }
+}
+
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--border-mid);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--pulsar);
+  }
+}
+
+.theme-toggle__icon--light {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle__icon--dark {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle__icon--light {
+  display: block;
+}
+
+// -----------------------------------------------------------------------------
+// 7. SITE MAIN & FOOTER
+// -----------------------------------------------------------------------------
+.site-main {
+  position: relative;
+  z-index: 1;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.site-footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 3rem 1.5rem;
+  border-top: 1px solid var(--border-dim);
+}
+
+.site-footer__text {
+  color: var(--text-dim);
+  font-size: 0.8rem;
+}
+
+// -----------------------------------------------------------------------------
+// 8. CONSTELLATION PAGE
+// -----------------------------------------------------------------------------
+.constellation-page {
+  &__header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  &__subtitle {
+    color: var(--text-dim);
+    margin-top: 0.5rem;
+    font-size: 1.05rem;
+  }
+
+  &__graph {
+    position: relative;
+    width: 100%;
+    max-width: 50rem;
+    margin: 0 auto 2rem;
+    aspect-ratio: 1;
+  }
+
+  &__info {
+    text-align: center;
+    min-height: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  &__hint {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+
+  &__collections {
+    margin-top: 4rem;
+  }
+}
+
+// SVG Constellation
+.constellation {
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.edge {
+  stroke-width: 0.15;
+  opacity: 0.3;
+  transition: opacity 0.3s ease, stroke-width 0.3s ease;
+
+  &--strong { opacity: 0.45; stroke-width: 0.2; }
+  &--weak   { opacity: 0.15; stroke-width: 0.1; }
+
+  &.highlighted {
+    opacity: 0.8;
+    stroke-width: 0.3;
+    stroke: var(--pulsar);
+  }
+
+  &.dimmed {
+    opacity: 0.05;
+  }
+}
+
+.node {
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+
+  &.dimmed {
+    opacity: 0.15;
+  }
+
+  &__glow {
+    fill: var(--pulsar);
+    opacity: 0.15;
+    transition: opacity 0.3s ease, r 0.3s ease;
+  }
+
+  &__core {
+    transition: r 0.3s ease;
+  }
+
+  // Group colors
+  &--science .node__core  { fill: url(#grad-science); }
+  &--tech .node__core     { fill: url(#grad-tech); }
+  &--humanities .node__core { fill: url(#grad-humanities); }
+  &--creative .node__core { fill: url(#grad-creative); }
+
+  &--science .node__glow  { fill: #7b68ee; }
+  &--tech .node__glow     { fill: #00ffaa; }
+  &--humanities .node__glow { fill: #ff6eb4; }
+  &--creative .node__glow { fill: #ffaa00; }
+
+  &__label {
+    fill: var(--text-mid);
+    font-size: 2px;
+    text-anchor: middle;
+    pointer-events: none;
+    opacity: 0.7;
+    transition: opacity 0.3s ease, fill 0.3s ease;
+  }
+
+  &:hover .node__glow,
+  &.active .node__glow {
+    opacity: 0.5;
+  }
+
+  &:hover .node__label,
+  &.active .node__label {
+    opacity: 1;
+    fill: var(--star-core);
+  }
+}
+
+// Collection groups
+.collection-group {
+  margin-bottom: 3rem;
+
+  &__title {
+    font-size: 1.2rem;
+    color: var(--text-mid);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-dim);
+  }
+
+  &__list {
+    list-style: none;
+  }
+
+  &__item {
+    margin-bottom: 0.5rem;
+  }
+
+  &__link {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: var(--void-surface);
+    }
+  }
+
+  &__name {
+    color: var(--text-bright);
+  }
+
+  &__tags {
+    color: var(--text-dim);
+    font-size: 0.8rem;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 9. ESSAY LAYOUT
+// -----------------------------------------------------------------------------
+.essay {
+  max-width: 42rem;
+  margin: 0 auto;
+
+  &__header {
+    margin-bottom: 2.5rem;
+  }
+
+  &__date {
+    display: block;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    margin-top: 0.75rem;
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  &__tag {
+    background: var(--void-surface);
+    color: var(--pulsar);
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    border: 1px solid var(--border-dim);
+  }
+
+  &__body {
+    h2, h3, h4 {
+      color: var(--star-core);
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.25rem; }
+
+    p {
+      color: var(--text-mid);
+      margin-bottom: 1.25rem;
+    }
+
+    ul, ol {
+      color: var(--text-mid);
+      margin-bottom: 1.25rem;
+      padding-left: 1.5rem;
+    }
+
+    blockquote {
+      border-left: 3px solid var(--pulsar);
+      padding: 0.75rem 1rem;
+      margin: 1.5rem 0;
+      color: var(--text-dim);
+      background: var(--void-surface);
+      border-radius: 0 6px 6px 0;
+    }
+
+    code {
+      background: var(--void-surface);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.9em;
+      color: var(--aurora-green);
+    }
+
+    pre {
+      background: var(--void-surface);
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border-dim);
+
+      code {
+        background: none;
+        padding: 0;
+      }
+    }
+
+    img {
+      border-radius: 8px;
+      margin: 1.5rem 0;
+    }
+  }
+
+  &__footer {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-dim);
+  }
+
+  &__related {
+    margin-bottom: 2rem;
+
+    h2 {
+      font-size: 1rem;
+      color: var(--text-dim);
+      margin-bottom: 0.75rem;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+  }
+
+  &__back {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+
+    &::before {
+      content: "\2190";
+    }
+
+    &:hover {
+      color: var(--pulsar);
+    }
+  }
+}
+
+// Reading progress bar
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 200;
+  background: transparent;
+}
+
+.reading-progress__bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pulsar), var(--aurora-green));
+  transform-origin: left;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+// -----------------------------------------------------------------------------
+// 10. NOTE LAYOUT
+// -----------------------------------------------------------------------------
+.note {
+  max-width: 42rem;
+  margin: 0 auto;
+
+  &__header {
+    margin-bottom: 2rem;
+  }
+
+  &__title {
+    font-size: 1.75rem;
+    color: var(--star-core);
+  }
+
+  &__date {
+    display: block;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+  }
+
+  &__body {
+    color: var(--text-mid);
+
+    p { margin-bottom: 1rem; }
+    a { color: var(--pulsar); }
+  }
+
+  &__footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-dim);
+  }
+
+  &__back {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+
+    &::before {
+      content: "\2190 ";
+    }
+
+    &:hover {
+      color: var(--pulsar);
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 11. TIMELINE
+// -----------------------------------------------------------------------------
+.timeline {
+  position: relative;
+  max-width: 50rem;
+  margin: 0 auto;
+
+  // Vertical connecting line
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: var(--border-mid);
+    transform: translateX(-50%);
+  }
+
+  &__year {
+    position: relative;
+    margin-bottom: 2rem;
+  }
+
+  &__year-label {
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    background: var(--void);
+    color: var(--pulsar);
+    font-size: 1.5rem;
+    font-weight: 700;
+    padding: 0.25rem 1rem;
+    margin: 0 auto 1.5rem;
+    text-align: center;
+    width: 100%;
+    transition: background 0.4s ease;
+  }
+
+  &__entry {
+    position: relative;
+    width: 45%;
+    padding: 1.25rem;
+    background: var(--void-surface);
+    border: 1px solid var(--border-dim);
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+
+    &:hover {
+      border-color: var(--pulsar);
+      transform: translateY(-2px);
+    }
+
+    // Node dot on the timeline
+    &::before {
+      content: "";
+      position: absolute;
+      top: 1.5rem;
+      width: 10px;
+      height: 10px;
+      background: var(--pulsar);
+      border-radius: 50%;
+      border: 2px solid var(--void);
+    }
+
+    // Alternating sides
+    &--1 {
+      margin-left: 0;
+      margin-right: auto;
+
+      &::before {
+        right: -5%;
+        transform: translateX(50%);
+      }
+    }
+
+    &--0 {
+      margin-left: auto;
+      margin-right: 0;
+
+      &::before {
+        left: -5%;
+        transform: translateX(-50%);
+      }
+    }
+  }
+
+  &__entry-title {
+    font-size: 1.1rem;
+    color: var(--star-core);
+    margin-bottom: 0.4rem;
+  }
+
+  &__entry-date {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  &__entry-desc {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  &__entry-category {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--aurora-green);
+    background: rgba(0, 255, 170, 0.08);
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+  }
+}
+
+// Mobile: stack timeline entries
+@media (max-width: 640px) {
+  .timeline {
+    &::before {
+      left: 1rem;
+    }
+
+    &__year-label {
+      text-align: left;
+      padding-left: 2.5rem;
+    }
+
+    &__entry {
+      width: calc(100% - 3rem);
+      margin-left: 3rem !important;
+      margin-right: 0 !important;
+
+      &::before {
+        left: -1.5rem !important;
+        right: auto !important;
+        transform: none !important;
+      }
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 12. SKILLS RADAR CHART
+// -----------------------------------------------------------------------------
+.skills-page {
+  text-align: center;
+
+  &__header {
+    margin-bottom: 3rem;
+  }
+}
+
+.radar-container {
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+.radar {
+  width: 100%;
+  height: auto;
+
+  &__ring {
+    fill: none;
+    stroke: var(--border-dim);
+    stroke-width: 0.5;
+  }
+
+  &__axis {
+    stroke: var(--border-dim);
+    stroke-width: 0.3;
+  }
+
+  &__area {
+    fill: rgba(123, 104, 238, 0.12);
+    stroke: var(--pulsar);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: radar-draw 1.5s ease-out 0.3s forwards;
+  }
+
+  &__point {
+    fill: var(--pulsar);
+    transition: r 0.2s ease;
+  }
+
+  &__label {
+    fill: var(--text-mid);
+    font-size: 6px;
+    text-anchor: middle;
+  }
+
+  &__value {
+    fill: var(--text-dim);
+    font-size: 5px;
+    text-anchor: middle;
+  }
+}
+
+@keyframes radar-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+// Skills list
+.skills-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+  max-width: 50rem;
+  margin: 3rem auto 0;
+  text-align: left;
+}
+
+.skill-card {
+  background: var(--void-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: 8px;
+  padding: 1rem;
+  transition: border-color 0.3s ease;
+
+  &:hover {
+    border-color: var(--pulsar);
+  }
+
+  &__name {
+    font-size: 0.95rem;
+    color: var(--star-core);
+    margin-bottom: 0.5rem;
+  }
+
+  &__bar {
+    height: 4px;
+    background: var(--border-dim);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  &__fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pulsar), var(--aurora-green));
+    border-radius: 2px;
+    transition: width 1s ease-out;
+  }
+
+  &__level {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin-top: 0.3rem;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 13. SEARCH
+// -----------------------------------------------------------------------------
+.search-page {
+  max-width: 42rem;
+  margin: 0 auto;
+
+  &__header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+}
+
+.search-input-wrapper {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1rem 0.85rem 2.5rem;
+  background: var(--void-surface);
+  border: 1px solid var(--border-mid);
+  border-radius: 8px;
+  color: var(--text-bright);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+
+  &:focus {
+    border-color: var(--pulsar);
+  }
+
+  &::placeholder {
+    color: var(--text-dim);
+  }
+}
+
+.search-input-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-dim);
+  pointer-events: none;
+  font-size: 1rem;
+}
+
+.search-results {
+  list-style: none;
+}
+
+.search-result {
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  background: var(--void-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: 8px;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: search-fade-in 0.25s ease forwards;
+
+  &__title {
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+
+    a {
+      color: var(--star-core);
+
+      &:hover {
+        color: var(--pulsar);
+      }
+    }
+  }
+
+  &__excerpt {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  &__tags {
+    margin-top: 0.4rem;
+    font-size: 0.75rem;
+    color: var(--aurora-green);
+  }
+
+  mark {
+    background: rgba(123, 104, 238, 0.25);
+    color: var(--star-core);
+    padding: 0.05rem 0.15rem;
+    border-radius: 2px;
+  }
+}
+
+@keyframes search-fade-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.search-empty {
+  text-align: center;
+  color: var(--text-dim);
+  padding: 3rem 0;
+  font-style: italic;
+}
+
+// -----------------------------------------------------------------------------
+// 14. ABOUT PAGE
+// -----------------------------------------------------------------------------
+.about-page {
+  max-width: 42rem;
+  margin: 0 auto;
+
+  &__body {
+    color: var(--text-mid);
+
+    p { margin-bottom: 1.25rem; }
+
+    h2 {
+      color: var(--star-core);
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      font-size: 1.4rem;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 15. REVEAL / SCROLL ANIMATIONS
+// -----------------------------------------------------------------------------
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-stagger] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+[data-stagger].revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+// -----------------------------------------------------------------------------
+// 16. RESPONSIVE
+// -----------------------------------------------------------------------------
+@media (max-width: 768px) {
+  .site-nav {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .site-nav__links {
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .site-nav__link {
+    font-size: 0.75rem;
+  }
+
+  .heading--hero {
+    font-size: clamp(1.5rem, 6vw, 2.5rem);
+  }
+}

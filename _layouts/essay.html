@@ -1,0 +1,46 @@
+---
+layout: default
+---
+<article class="essay">
+  <!-- Reading progress bar -->
+  <div class="reading-progress" id="reading-progress">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <header class="essay__header" data-reveal>
+    <h1 class="heading--hero">{{ page.title }}</h1>
+    {% if page.date %}
+    <time class="essay__date" datetime="{{ page.date | date_to_xmlschema }}">
+      {{ page.date | date: "%B %d, %Y" }}
+    </time>
+    {% endif %}
+    {% if page.tags %}
+    <div class="essay__tags">
+      {% for tag in page.tags %}
+      <span class="essay__tag">{{ tag }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </header>
+
+  <div class="essay__body">
+    {{ content }}
+  </div>
+
+  <footer class="essay__footer" data-reveal>
+    {% if page.related %}
+    <nav class="essay__related">
+      <h2>Related</h2>
+      <ul>
+        {% for related_id in page.related %}
+          {% assign related_essay = site.essays | where: "slug", related_id | first %}
+          {% if related_essay %}
+          <li><a href="{{ related_essay.url | relative_url }}">{{ related_essay.title }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </nav>
+    {% endif %}
+    <a href="{{ '/' | relative_url }}" class="essay__back">Back to constellation</a>
+  </footer>
+</article>

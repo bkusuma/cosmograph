@@ -1,0 +1,28 @@
+<svg id="constellation" class="constellation" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-label="Knowledge constellation — interactive node graph">
+  <defs>{% include svg-defs.html %}</defs>
+
+  <!-- Edges rendered from data -->
+  {% for edge in site.data.edges %}
+    {% assign source = site.data.nodes | where: "id", edge.from | first %}
+    {% assign target = site.data.nodes | where: "id", edge.to | first %}
+    <line class="edge edge--{{ edge.strength }}"
+          x1="{{ source.x }}" y1="{{ source.y }}"
+          x2="{{ target.x }}" y2="{{ target.y }}"
+          data-from="{{ edge.from }}" data-to="{{ edge.to }}"
+          stroke="url(#edge-gradient)"/>
+  {% endfor %}
+
+  <!-- Nodes rendered from data -->
+  {% for node in site.data.nodes %}
+    <g class="node node--{{ node.group }}"
+       data-id="{{ node.id }}"
+       data-weight="{{ node.weight }}"
+       data-group="{{ node.group }}"
+       data-links="{{ node.links | join: ',' }}"
+       transform="translate({{ node.x }}, {{ node.y }})">
+      <circle r="{{ node.weight | times: 0.8 }}" class="node__glow" filter="url(#glow)"/>
+      <circle r="{{ node.weight | times: 0.4 }}" class="node__core"/>
+      <text class="node__label" dy="-{{ node.weight | plus: 1 }}">{{ node.label }}</text>
+    </g>
+  {% endfor %}
+</svg>

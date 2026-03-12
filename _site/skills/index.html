@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive digital garden — a living notebook where every page feels like navigating a star map.">
+<title>Skills — Cosmograph</title>
+<link rel="stylesheet" href="/cosmograph/assets/css/main.css">
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Skills | Cosmograph</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Skills" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="An interactive digital garden — a living notebook where every page feels like navigating a star map." />
+<meta property="og:description" content="An interactive digital garden — a living notebook where every page feels like navigating a star map." />
+<link rel="canonical" href="http://localhost:4000/cosmograph/skills/" />
+<meta property="og:url" content="http://localhost:4000/cosmograph/skills/" />
+<meta property="og:site_name" content="Cosmograph" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Skills" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"An interactive digital garden — a living notebook where every page feels like navigating a star map.","headline":"Skills","url":"http://localhost:4000/cosmograph/skills/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+</head>
+<body class="starfield">
+  <!-- Theme transition overlay -->
+  <div class="theme-sweep" id="theme-sweep"></div>
+
+  <header class="site-header">
+    <nav class="site-nav">
+      <a href="/cosmograph/" class="site-nav__logo" aria-label="Home">
+        <svg viewBox="0 0 24 24" width="28" height="28" class="site-nav__icon">
+          <circle cx="12" cy="12" r="3" fill="var(--star-core)"/>
+          <circle cx="12" cy="12" r="8" fill="none" stroke="var(--pulsar)" stroke-width="0.5" stroke-dasharray="2 3"/>
+          <circle cx="12" cy="12" r="11" fill="none" stroke="var(--text-dim)" stroke-width="0.3" stroke-dasharray="1 4"/>
+        </svg>
+        <span class="site-nav__title">Cosmograph</span>
+      </a>
+
+      <!-- Mobile controls: theme toggle + hamburger -->
+      <div class="site-nav__mobile-actions">
+        <button class="theme-toggle theme-toggle--mobile" id="theme-toggle-mobile" aria-label="Toggle theme">
+          <svg viewBox="0 0 24 24" width="20" height="20" class="theme-toggle__icon theme-toggle__icon--dark">
+            <circle cx="12" cy="12" r="5" fill="var(--star-core)"/>
+            <line x1="12" y1="1" x2="12" y2="4" stroke="var(--star-core)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="12" y1="20" x2="12" y2="23" stroke="var(--star-core)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="4.22" y1="4.22" x2="6.34" y2="6.34" stroke="var(--star-core)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="17.66" y1="17.66" x2="19.78" y2="19.78" stroke="var(--star-core)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="1" y1="12" x2="4" y2="12" stroke="var(--star-core)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="20" y1="12" x2="23" y2="12" stroke="var(--star-core)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="4.22" y1="19.78" x2="6.34" y2="17.66" stroke="var(--star-core)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="17.66" y1="6.34" x2="19.78" y2="4.22" stroke="var(--star-core)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg viewBox="0 0 24 24" width="20" height="20" class="theme-toggle__icon theme-toggle__icon--light">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="var(--star-core)"/>
+          </svg>
+        </button>
+        <button class="nav-burger" id="nav-burger" aria-label="Open navigation" aria-expanded="false">
+          <span class="nav-burger__line"></span>
+          <span class="nav-burger__line"></span>
+          <span class="nav-burger__line"></span>
+        </button>
+      </div>
+
+      <div class="site-nav__links" id="nav-links">
+        <a href="/cosmograph/" class="site-nav__link">Constellation</a>
+        <a href="/cosmograph/timeline/" class="site-nav__link">Timeline</a>
+        <a href="/cosmograph/skills/" class="site-nav__link">Skills</a>
+        <a href="/cosmograph/search/" class="site-nav__link">Search</a>
+        <a href="/cosmograph/about/" class="site-nav__link">About</a>
+        <a href="/cosmograph/admin/" class="site-nav__link">Admin</a>
+        <!-- Desktop-only theme toggle -->
+        <button class="theme-toggle theme-toggle--desktop" id="theme-toggle" aria-label="Toggle theme">
+          <svg viewBox="0 0 24 24" width="20" height="20" class="theme-toggle__icon theme-toggle__icon--dark">
+            <circle cx="12" cy="12" r="5" fill="var(--star-core)"/>
+            <line x1="12" y1="1" x2="12" y2="4" stroke="var(--star-core)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="12" y1="20" x2="12" y2="23" stroke="var(--star-core)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="4.22" y1="4.22" x2="6.34" y2="6.34" stroke="var(--star-core)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="17.66" y1="17.66" x2="19.78" y2="19.78" stroke="var(--star-core)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="1" y1="12" x2="4" y2="12" stroke="var(--star-core)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="20" y1="12" x2="23" y2="12" stroke="var(--star-core)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="4.22" y1="19.78" x2="6.34" y2="17.66" stroke="var(--star-core)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="17.66" y1="6.34" x2="19.78" y2="4.22" stroke="var(--star-core)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg viewBox="0 0 24 24" width="20" height="20" class="theme-toggle__icon theme-toggle__icon--light">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="var(--star-core)"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    <section class="skills-page">
+  <header class="skills-page__header" data-reveal>
+    <h1 class="heading--hero">Skills</h1>
+    <p style="color: var(--text-dim); margin-top: 0.5rem;">A radial map of proficiencies, rendered in pure SVG.</p>
+  </header>
+
+
+
+
+  <div class="radar-container" data-reveal>
+    <svg class="radar" viewBox="-120 -120 240 240" aria-label="Skills radar chart">
+      <!-- Concentric rings -->
+      <circle class="radar__ring" cx="0" cy="0" r="90"/>
+      <circle class="radar__ring" cx="0" cy="0" r="67.5"/>
+      <circle class="radar__ring" cx="0" cy="0" r="45"/>
+      <circle class="radar__ring" cx="0" cy="0" r="22.5"/>
+
+      <!-- Axis lines from center to each skill position -->
+
+        <line class="radar__axis"
+              x1="0" y1="0"
+              x2="0" y2="-82.8"/>
+
+        <line class="radar__axis"
+              x1="0" y1="0"
+              x2="68.4" y2="-46.8"/>
+
+        <line class="radar__axis"
+              x1="0" y1="0"
+              x2="67.5" y2="0"/>
+
+        <line class="radar__axis"
+              x1="0" y1="0"
+              x2="62.4" y2="45.3"/>
+
+        <line class="radar__axis"
+              x1="0" y1="0"
+              x2="0" y2="63"/>
+
+        <line class="radar__axis"
+              x1="0" y1="0"
+              x2="-64.1" y2="41.5"/>
+
+        <line class="radar__axis"
+              x1="0" y1="0"
+              x2="-76.5" y2="0"/>
+
+        <line class="radar__axis"
+              x1="0" y1="0"
+              x2="-63.6" y2="-47.3"/>
+
+
+      <!-- Filled polygon area connecting skill levels -->
+      <polygon class="radar__area"
+               points="0,-82.868.4,-46.867.5,062.4,45.30,63-64.1,41.5-76.5,0-63.6,-47.3"/>
+
+      <!-- Data points -->
+
+        <circle class="radar__point"
+                cx="0" cy="-82.8" r="3"/>
+
+        <circle class="radar__point"
+                cx="68.4" cy="-46.8" r="3"/>
+
+        <circle class="radar__point"
+                cx="67.5" cy="0" r="3"/>
+
+        <circle class="radar__point"
+                cx="62.4" cy="45.3" r="3"/>
+
+        <circle class="radar__point"
+                cx="0" cy="63" r="3"/>
+
+        <circle class="radar__point"
+                cx="-64.1" cy="41.5" r="3"/>
+
+        <circle class="radar__point"
+                cx="-76.5" cy="0" r="3"/>
+
+        <circle class="radar__point"
+                cx="-63.6" cy="-47.3" r="3"/>
+
+
+      <!-- Labels (positioned slightly beyond the outer ring) -->
+
+
+
+
+
+
+
+
+        <text class="radar__label" x="0.0" y="-92.8">HTML / CSS</text>
+        <text class="radar__value" x="0" y="-74.8">92%</text>
+
+
+
+
+
+
+
+
+        <text class="radar__label" x="80.4" y="-56.8">JavaScript</text>
+        <text class="radar__value" x="68.4" y="-38.8">88%</text>
+
+
+
+
+
+
+
+
+        <text class="radar__label" x="79.5" y="0.0">SVG / Canvas</text>
+        <text class="radar__value" x="67.5" y="8">75%</text>
+
+
+
+
+
+
+
+
+        <text class="radar__label" x="74.4" y="55.3">Design Systems</text>
+        <text class="radar__value" x="62.4" y="53.3">80%</text>
+
+
+
+
+
+
+
+
+        <text class="radar__label" x="0.0" y="73.0">Typography</text>
+        <text class="radar__value" x="0" y="71">70%</text>
+
+
+
+
+
+
+
+
+        <text class="radar__label" x="-76.1" y="51.5">Data Viz</text>
+        <text class="radar__value" x="-64.1" y="49.5">78%</text>
+
+
+
+
+
+
+
+
+        <text class="radar__label" x="-88.5" y="0.0">Writing</text>
+        <text class="radar__value" x="-76.5" y="8">85%</text>
+
+
+
+
+
+
+
+
+        <text class="radar__label" x="-75.6" y="-57.3">Research</text>
+        <text class="radar__value" x="-63.6" y="-39.3">82%</text>
+
+    </svg>
+  </div>
+
+  <!-- Skills list as cards -->
+  <div class="skills-list" data-reveal>
+
+      <div class="skill-card" data-stagger>
+        <div class="skill-card__name">HTML / CSS</div>
+        <div class="skill-card__bar">
+          <div class="skill-card__fill" style="width: 92%"></div>
+        </div>
+        <div class="skill-card__level">92% — frontend</div>
+      </div>
+
+      <div class="skill-card" data-stagger>
+        <div class="skill-card__name">JavaScript</div>
+        <div class="skill-card__bar">
+          <div class="skill-card__fill" style="width: 88%"></div>
+        </div>
+        <div class="skill-card__level">88% — frontend</div>
+      </div>
+
+      <div class="skill-card" data-stagger>
+        <div class="skill-card__name">SVG / Canvas</div>
+        <div class="skill-card__bar">
+          <div class="skill-card__fill" style="width: 75%"></div>
+        </div>
+        <div class="skill-card__level">75% — frontend</div>
+      </div>
+
+      <div class="skill-card" data-stagger>
+        <div class="skill-card__name">Design Systems</div>
+        <div class="skill-card__bar">
+          <div class="skill-card__fill" style="width: 80%"></div>
+        </div>
+        <div class="skill-card__level">80% — design</div>
+      </div>
+
+      <div class="skill-card" data-stagger>
+        <div class="skill-card__name">Typography</div>
+        <div class="skill-card__bar">
+          <div class="skill-card__fill" style="width: 70%"></div>
+        </div>
+        <div class="skill-card__level">70% — design</div>
+      </div>
+
+      <div class="skill-card" data-stagger>
+        <div class="skill-card__name">Data Viz</div>
+        <div class="skill-card__bar">
+          <div class="skill-card__fill" style="width: 78%"></div>
+        </div>
+        <div class="skill-card__level">78% — data</div>
+      </div>
+
+      <div class="skill-card" data-stagger>
+        <div class="skill-card__name">Writing</div>
+        <div class="skill-card__bar">
+          <div class="skill-card__fill" style="width: 85%"></div>
+        </div>
+        <div class="skill-card__level">85% — humanities</div>
+      </div>
+
+      <div class="skill-card" data-stagger>
+        <div class="skill-card__name">Research</div>
+        <div class="skill-card__bar">
+          <div class="skill-card__fill" style="width: 82%"></div>
+        </div>
+        <div class="skill-card__level">82% — humanities</div>
+      </div>
+
+  </div>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p class="site-footer__text">
+      Charted with care. Built with Jekyll, Liquid, Sass &amp; vanilla JS — zero dependencies.
+    </p>
+  </footer>
+
+  <script src="/cosmograph/assets/js/reader.js" defer></script>
+</body>
+</html>

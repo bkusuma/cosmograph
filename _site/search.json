@@ -1,0 +1,42 @@
+[
+
+  {
+    "title": "Emergent Complexity",
+    "url": "/cosmograph/essays/emergent-complexity/",
+    "tags": ["science","systems","complexity"],
+    "excerpt": "Simple rules, repeated at scale, produce staggering complexity. This is the central insight of complexity science — and it shows up everywhere. ## From Ants to Algorithms An individual ant follows perhaps a dozen chemical rules. A colony of ten..."
+  },
+
+  {
+    "title": "On the Shape of Thought",
+    "url": "/cosmograph/essays/on-the-shape-of-thought/",
+    "tags": ["philosophy","cognition","networks"],
+    "excerpt": "Ideas don’t live in isolation. They form networks — tangled, recursive, self-reinforcing webs of association that resist neat categorization. The Myth of the Linear Mind We're taught to think in outlines: I, II, III, A, B, C. But the architecture..."
+  }
+
+  ,
+
+  {
+    "title": "Constellation Engine",
+    "url": "/cosmograph/projects/constellation-engine/",
+    "tags": ["svg","javascript","data-viz"],
+    "excerpt": "A zero-dependency system for rendering interactive knowledge graphs from YAML data using Liquid-templated SVG and vanilla JavaScript physics simulation. ## Architecture The engine reads node and edge definitions from `_data/` YAML files. Liquid iterates these at build time and emits..."
+  }
+
+  ,
+
+  {
+    "title": "Intersection Observer Patterns",
+    "url": "/cosmograph/notes/intersection-observer-patterns/",
+    "tags": "",
+    "excerpt": "The Intersection Observer API is one of the most under-appreciated browser APIs. It eliminates scroll event listeners for visibility detection, runs off the main thread, and works perfectly for: Lazy loading — images, iframes, heavy components Scroll-triggered animations — reveal..."
+  },
+
+  {
+    "title": "The Golden Angle",
+    "url": "/cosmograph/notes/golden-angle/",
+    "tags": "",
+    "excerpt": "The golden angle (approximately 137.5 degrees) is the angular equivalent of the golden ratio. When you place successive points at this angle from each other, they fill a circle with remarkably even distribution — no gaps, no clusters. Nature uses..."
+  }
+
+]

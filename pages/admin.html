@@ -1,0 +1,190 @@
+---
+layout: default
+title: Admin Dashboard
+permalink: /admin/
+---
+<div class="page-content">
+  <header class="essay__header" data-reveal>
+    <h1 class="heading--hero">Admin Dashboard</h1>
+    <p>A stripped-down, Git-based CMS using the GitHub web UI.</p>
+  </header>
+
+  <div class="admin-dashboard">
+    <section class="admin-section" data-reveal>
+      <div class="admin-section-header">
+        <h2>Essays</h2>
+        <a href="#" class="btn btn--new" onclick="createNew('essays')">+ New Essay</a>
+      </div>
+      <ul class="admin-list">
+        {% for item in site.essays %}
+        <li>
+          <a href="{{ site.url }}{{ site.baseurl }}{{ item.url }}" target="_blank" class="admin-item-title">{{ item.title }}</a>
+          <span class="admin-item-actions">
+            <a href="https://github.com/{{ site.github_repo }}/edit/main/{{ item.path }}" target="_blank" class="btn btn--edit">Edit</a>
+            <a href="https://github.com/{{ site.github_repo }}/delete/main/{{ item.path }}" target="_blank" class="btn btn--delete">Delete</a>
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="admin-section" data-reveal>
+      <div class="admin-section-header">
+        <h2>Notes</h2>
+        <a href="#" class="btn btn--new" onclick="createNew('notes')">+ New Note</a>
+      </div>
+      <ul class="admin-list">
+        {% for item in site.notes %}
+        <li>
+          <a href="{{ site.url }}{{ site.baseurl }}{{ item.url }}" target="_blank" class="admin-item-title">{{ item.title }}</a>
+          <span class="admin-item-actions">
+            <a href="https://github.com/{{ site.github_repo }}/edit/main/{{ item.path }}" target="_blank" class="btn btn--edit">Edit</a>
+            <a href="https://github.com/{{ site.github_repo }}/delete/main/{{ item.path }}" target="_blank" class="btn btn--delete">Delete</a>
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="admin-section" data-reveal>
+      <div class="admin-section-header">
+        <h2>Projects</h2>
+        <a href="#" class="btn btn--new" onclick="createNew('projects')">+ New Project</a>
+      </div>
+      <ul class="admin-list">
+        {% for item in site.projects %}
+        <li>
+          <a href="{{ site.url }}{{ site.baseurl }}{{ item.url }}" target="_blank" class="admin-item-title">{{ item.title }}</a>
+          <span class="admin-item-actions">
+            <a href="https://github.com/{{ site.github_repo }}/edit/main/{{ item.path }}" target="_blank" class="btn btn--edit">Edit</a>
+            <a href="https://github.com/{{ site.github_repo }}/delete/main/{{ item.path }}" target="_blank" class="btn btn--delete">Delete</a>
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+</div>
+
+<style>
+  .admin-dashboard {
+    margin-top: 2rem;
+  }
+  .admin-section {
+    margin-bottom: 3rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+  }
+  .admin-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+  }
+  .admin-section-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+  .admin-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .admin-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .admin-list li:last-child {
+    border-bottom: none;
+  }
+  .admin-item-title {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .admin-item-title:hover {
+    color: var(--pulsar);
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+  .btn--new {
+    background: var(--pulsar);
+    color: var(--bg-main);
+  }
+  .btn--new:hover {
+    background: var(--star-core);
+  }
+  .btn--edit {
+    background: transparent;
+    color: var(--text-dim);
+    border: 1px solid var(--text-dim);
+    margin-right: 0.5rem;
+  }
+  .btn--edit:hover {
+    color: var(--text-main);
+    border-color: var(--text-main);
+  }
+  .btn--delete {
+    background: transparent;
+    color: #ff6b6b;
+    border: 1px solid #ff6b6b;
+  }
+  .btn--delete:hover {
+    background: #ff6b6b;
+    color: white;
+  }
+</style>
+
+<script>
+  function createNew(collection) {
+    const repo = "{{ site.github_repo }}";
+    const date = new Date().toISOString().split('T')[0];
+    const filename = `new-post.md`; // GitHub UI will allow them to rename this
+
+    let frontmatter = `---
+title: "New Post"
+date: ${date}
+tags: []
+---
+
+Write your content here...`;
+
+    if (collection === 'projects') {
+      frontmatter = `---
+title: "New Project"
+date: ${date}
+repo: "username/repo"
+tags: []
+---
+
+Project description here...`;
+    } else if (collection === 'notes') {
+      frontmatter = `---
+title: "New Note"
+date: ${date}
+tags: []
+---
+
+Note content here...`;
+    }
+
+    const encodedValue = encodeURIComponent(frontmatter);
+    const url = `https://github.com/${repo}/new/main/_${collection}?filename=${filename}&value=${encodedValue}`;
+
+    window.open(url, '_blank');
+  }
+</script>

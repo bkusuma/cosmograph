@@ -50,3 +50,6 @@ defaults:
 # Plugins (GitHub Pages whitelist only)
 plugins:
   - jekyll-seo-tag
+
+# GitHub Repo
+github_repo: "bkusuma/cosmograph"

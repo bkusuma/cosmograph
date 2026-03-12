@@ -41,6 +41,9 @@ layout: default
       </ul>
     </nav>
     {% endif %}
-    <a href="{{ '/' | relative_url }}" class="essay__back">Back to constellation</a>
+    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+      <a href="{{ '/' | relative_url }}" class="essay__back">Back to constellation</a>
+      <a href="https://github.com/{{ site.github_repo }}/edit/main/{{ page.path }}" target="_blank" class="essay__back" style="color: var(--text-dim);">Edit on GitHub</a>
+    </div>
   </footer>
 </article>
